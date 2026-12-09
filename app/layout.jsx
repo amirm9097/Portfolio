@@ -4,6 +4,7 @@ import {
   JetBrains_Mono,
   Vazirmatn
 } from "next/font/google";
+import CustomPointer from "@/components/CustomPointer";
 import ThemeScript from "@/components/ThemeScript";
 import "./globals.css";
 
@@ -56,7 +57,10 @@ export default function RootLayout({ children }) {
       <head>
         <ThemeScript />
       </head>
-      <body>{children}</body>
+      <body>
+        <CustomPointer />
+        {children}
+      </body>
     </html>
   );
 }

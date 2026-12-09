@@ -1461,220 +1461,150 @@ html[dir="rtl"] .contactPanel h2 {
   }
 }
 
-/* Anime.js hover layer */
+/* Custom pointer: only added feature */
 
-.projectCard,
-.skillsGrid article,
-.directionList article,
-.contactLinks a,
-.primaryButton,
-.secondaryButton,
-.projectActions a,
-.languageButton,
-.brand {
-  will-change: transform;
-}
-
-.projectCard {
-  position: relative;
-  overflow: hidden;
-  transform-style: preserve-3d;
-}
-
-.projectCard::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  inset: -1px;
-  border-radius: inherit;
+.customPointer {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
   opacity: 0;
   pointer-events: none;
+  transition: opacity 140ms ease;
+}
+
+.customPointer.isVisible {
+  opacity: 1;
+}
+
+.customPointerRing,
+.customPointerDot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 999px;
+  pointer-events: none;
+  will-change: transform, width, height;
+}
+
+.customPointerRing {
+  width: 34px;
+  height: 34px;
+  z-index: 1;
+  border: 1px solid rgba(100, 181, 255, 0.72);
   background:
     radial-gradient(
-      520px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-      rgba(10, 132, 255, 0.18),
-      transparent 44%
+      circle,
+      rgba(10, 132, 255, 0.11),
+      rgba(10, 132, 255, 0) 68%
+    );
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.035) inset,
+    0 0 24px rgba(10, 132, 255, 0.2);
+  transition:
+    width 170ms ease,
+    height 170ms ease,
+    border-color 170ms ease,
+    background 170ms ease,
+    box-shadow 170ms ease;
+}
+
+.customPointerDot {
+  width: 6px;
+  height: 6px;
+  z-index: 2;
+  background: #64b5ff;
+  box-shadow:
+    0 0 10px rgba(100, 181, 255, 0.85),
+    0 0 22px rgba(10, 132, 255, 0.42);
+  transition:
+    width 140ms ease,
+    height 140ms ease,
+    background 140ms ease;
+}
+
+.customPointer[data-state="interactive"] .customPointerRing {
+  width: 48px;
+  height: 48px;
+  border-color: rgba(100, 181, 255, 0.92);
+  background:
+    radial-gradient(
+      circle,
+      rgba(10, 132, 255, 0.17),
+      rgba(10, 132, 255, 0) 68%
+    );
+}
+
+.customPointer[data-state="project"] .customPointerRing {
+  width: 66px;
+  height: 66px;
+  border-color: #0a84ff;
+  background:
+    radial-gradient(
+      circle,
+      rgba(10, 132, 255, 0.2),
+      rgba(10, 132, 255, 0) 70%
+    );
+  box-shadow:
+    0 0 0 1px rgba(100, 181, 255, 0.08) inset,
+    0 0 34px rgba(10, 132, 255, 0.3);
+}
+
+.customPointer[data-state="f5"] .customPointerRing {
+  width: 80px;
+  height: 80px;
+  border-color: rgba(100, 181, 255, 0.9);
+  background:
+    radial-gradient(
+      circle at 32% 28%,
+      rgba(100, 181, 255, 0.24),
+      transparent 52%
     ),
     radial-gradient(
-      360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-      rgba(48, 209, 88, 0.09),
-      transparent 58%
+      circle at 70% 75%,
+      rgba(10, 132, 255, 0.13),
+      transparent 62%
     );
-  transition: opacity 180ms ease;
-}
-
-.projectCard.isHovering::before {
-  opacity: 1;
-}
-
-.projectCard > * {
-  position: relative;
-  z-index: 1;
-}
-
-.projectImage {
-  transform-style: preserve-3d;
-}
-
-.projectImage::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(
-      110deg,
-      transparent 0 35%,
-      rgba(255, 255, 255, 0.18),
-      transparent 64%
-    );
-  transform: translateX(-34%);
-  transition:
-    opacity 220ms ease,
-    transform 620ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.projectCard.isHovering .projectImage::after {
-  opacity: 1;
-  transform: translateX(38%);
-}
-
-.projectCard.isHovering .status {
-  border-color: color-mix(in srgb, var(--blue) 45%, var(--line));
   box-shadow:
-    0 0 0 1px rgba(10, 132, 255, 0.08),
-    0 0 22px rgba(10, 132, 255, 0.16);
+    0 0 0 1px rgba(100, 181, 255, 0.08) inset,
+    0 0 42px rgba(10, 132, 255, 0.31);
 }
 
-.skillsGrid article {
-  position: relative;
-  overflow: hidden;
+.customPointer[data-state="text"] .customPointerRing {
+  width: 16px;
+  height: 36px;
+  border-radius: 8px;
 }
 
-.skillsGrid article::before {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  inset-block-start: 0;
-  height: 2px;
-  opacity: 0;
-  background: linear-gradient(90deg, var(--blue), var(--green));
-  transform: scaleX(0);
-  transform-origin: left;
-  transition:
-    opacity 180ms ease,
-    transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-html[dir="rtl"] .skillsGrid article::before {
-  transform-origin: right;
-}
-
-.skillsGrid article.isSkillHovering::before {
-  opacity: 1;
-  transform: scaleX(1);
-}
-
-.skillsGrid article.isSkillHovering {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 28px 80px -60px rgba(10, 132, 255, 0.9);
-}
-
-.directionList article {
-  position: relative;
-}
-
-.directionList article::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: 0;
-  inset-block: 24px;
-  width: 2px;
-  opacity: 0;
-  border-radius: 999px;
-  background: linear-gradient(180deg, var(--blue), var(--green));
-  transform: scaleY(0.4);
-  transition:
-    opacity 180ms ease,
-    transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.directionList article.isDirectionHovering::before {
-  opacity: 1;
-  transform: scaleY(1);
-}
-
-.contactLinks a {
-  position: relative;
-  overflow: hidden;
-}
-
-.contactLinks a::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
+.customPointer.isPressed .customPointerRing {
+  width: 25px;
+  height: 25px;
+  border-color: #30d158;
   background:
     radial-gradient(
-      280px circle at var(--contact-x, 50%) var(--contact-y, 50%),
-      rgba(10, 132, 255, 0.18),
-      transparent 58%
+      circle,
+      rgba(48, 209, 88, 0.2),
+      rgba(48, 209, 88, 0) 70%
     );
-  transition: opacity 160ms ease;
 }
 
-.contactLinks a.isContactHovering::before {
-  opacity: 1;
-}
-
-.contactLinks a > * {
-  position: relative;
-  z-index: 1;
-}
-
-.projectActions a,
-.primaryButton,
-.secondaryButton,
-.languageButton {
-  transform-origin: center;
-}
-
-.primaryButton:hover {
+.customPointer.isPressed .customPointerDot {
+  width: 8px;
+  height: 8px;
+  background: #30d158;
   box-shadow:
-    0 18px 48px -28px rgba(10, 132, 255, 0.9),
-    0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+    0 0 10px rgba(48, 209, 88, 0.85),
+    0 0 22px rgba(48, 209, 88, 0.4);
 }
 
-.secondaryButton:hover {
-  border-color: color-mix(in srgb, var(--blue) 42%, var(--line));
-  background:
-    radial-gradient(circle at 50% 0%, var(--blue-soft), transparent 70%),
-    var(--surface);
-}
-
-.brandLogo {
-  transform-origin: 50% 50%;
-}
-
-.brandLogo circle {
-  transform-origin: 40px 7px;
-  filter: drop-shadow(0 0 0 rgba(48, 209, 88, 0));
-  transition: filter 180ms ease;
-}
-
-.brand:hover .brandLogo circle {
-  filter: drop-shadow(0 0 10px rgba(48, 209, 88, 0.65));
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .projectCard::before,
-  .projectImage::after,
-  .skillsGrid article::before,
-  .directionList article::before,
-  .contactLinks a::before {
-    transition: none;
+@media (hover: hover) and (pointer: fine) {
+  body.customPointerEnabled,
+  body.customPointerEnabled a,
+  body.customPointerEnabled button,
+  body.customPointerEnabled input,
+  body.customPointerEnabled textarea,
+  body.customPointerEnabled select,
+  body.customPointerEnabled [role="button"],
+  body.customPointerEnabled .storyCanvas {
+    cursor: none !important;
   }
 }
